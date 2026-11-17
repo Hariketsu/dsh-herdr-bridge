@@ -14,6 +14,7 @@
 - [ ] **多题提问、多选、请求中途被撤回**：代码有处理，测试只覆盖单题单选和撤回提问。补进 `e2e.sh`（mock-llm 需要能出多题、多选的提问）。
 - [ ] **会话删除时终端是否随之结束**：归档已处理（终端关闭，`e2e-ui.sh` 覆盖）；删除只覆盖了 Agent 释放这条路径。另外，插件重载期间归档的会话，重连回来的终端不会被关掉。
 - [ ] **长时间运行的稳定性**：场景是一天几十个会话、Desktop 睡眠唤醒、hc core 重启。通过标准：每个场景之后，`hc ls` 里的 `dsh-*` 终端和 Desktop 里在运行的会话一一对应，没有残留的代理进程和过期的 socket，`bridge.log` 里没有未处理的错误。
+- [ ] **共享 DSH space 的命名没有自动化测试**：space 改名为 DSH（包括 Herdr App 自动命名为 `~` 或仓库根目录名的情况）和 tab 以会话标题命名，都要在隔离的 Herdr App 里才能测，现有回归只覆盖按文件夹放置。可以参考 `scripts/demo-media.py` 起隔离 Herdr App 实例的做法。
 - [ ] **Windows / Linux**：启动器和 `hc` 垫片（`.cmd`）、命名管道、hc 在 Windows 上如何运行 `.cmd` 都没有测过。至少在 Linux 上跑通 `e2e.sh`。
 - [ ] **跟进 herdrdev/herdr-app#693**（第三方集成提供自己的程序条目，例如 `programs.d/`）：维护者同意的话，`install-template` 改成写自己的片段文件，不再合并用户的 `programs.json`。
 
