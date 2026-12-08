@@ -15,6 +15,7 @@
 - [ ] **会话删除时终端是否随之结束**：归档已处理（终端关闭，`e2e-ui.sh` 覆盖）；删除只覆盖了 Agent 释放这条路径。另外，插件重载期间归档的会话，重连回来的终端不会被关掉。
 - [ ] **长时间运行的稳定性**：场景是一天几十个会话、Desktop 睡眠唤醒、hc core 重启。通过标准：每个场景之后，`hc ls` 里的 `dsh-*` 终端和 Desktop 里在运行的会话一一对应，没有残留的代理进程和过期的 socket，`bridge.log` 里没有未处理的错误。
 - [ ] **共享 DSH space 的命名没有自动化测试**：space 改名为 DSH（包括 Herdr App 自动命名为 `~` 或仓库根目录名的情况）和 tab 以会话标题命名，都要在隔离的 Herdr App 里才能测，现有回归只覆盖按文件夹放置。可以参考 `scripts/demo-media.py` 起隔离 Herdr App 实例的做法。
+- [ ] **DSH 0.2.3 适配**（待升到 0.2.3 实测后处理）：`header.origin` 新增了 `'side'`（侧边对话），[index.js](index.js) 里事件过滤目前只排除了 `'subagent'`，要和 `ls` 的 `!i.origin` 对齐；`client.js` 里的 `@deepseek-ai/dsh-client-ui-primitives` 视最低支持版本切到 `/client` 子路径；升级后重跑 `e2e.sh` / `e2e-ui.sh`。
 - [ ] **Windows / Linux**：Windows 11 上已实测跑通启动器、命名管道与 `hc run` / `hc send --wait` 闭环（受 hc 模板限制需 `PATH` 中有 `sh`）；Windows 上的 `hc` 垫片反向调用、审批/提问、多会话并发及长时间稳定性尚未测。Linux 尚未测，至少要跑通 `e2e.sh`。
 - [ ] **跟进 herdrdev/herdr-app#693**（第三方集成提供自己的程序条目，例如 `programs.d/`）：维护者同意的话，`install-template` 改成写自己的片段文件，不再合并用户的 `programs.json`。
 
@@ -33,4 +34,4 @@
 
 ## 暂缓
 
-- **在 Herdr 里看过，清掉 DSH 侧栏的完成提醒**：DSH 的 `completionUnread` 只存在浏览器进程里，插件改不了。等 DSH 提供接口再说。
+- **在 Herdr 里看过，清掉 DSH 侧栏的完成提醒**：0.2.2 时 `completionUnread` 只存在浏览器进程里，插件改不了；0.2.3-alpha.1 起 DSH 已把会话已读/未读状态移到 Host 侧（`ui-session-status` 的共享阅读状态），升到 0.2.3 后可再评估接入。
