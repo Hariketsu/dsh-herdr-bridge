@@ -1,5 +1,11 @@
 # dsh-herdr-bridge
 
+[![npm version](https://img.shields.io/npm/v/dsh-herdr-bridge)](https://www.npmjs.com/package/dsh-herdr-bridge)
+[![npm downloads](https://img.shields.io/npm/dm/dsh-herdr-bridge)](https://www.npmjs.com/package/dsh-herdr-bridge)
+[![GitHub release](https://img.shields.io/github/v/release/Hariketsu/dsh-herdr-bridge)](https://github.com/Hariketsu/dsh-herdr-bridge/releases)
+[![node](https://img.shields.io/node/v/dsh-herdr-bridge)](https://nodejs.org)
+[![license](https://img.shields.io/github/license/Hariketsu/dsh-herdr-bridge)](LICENSE)
+
 [English](README.md) | 简体中文
 
 一个 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）插件，把 DSH 的会话接进 [Herdr Core](https://github.com/herdrdev/herdr-core)（`hc`）。每个会话变成一个 hc 终端，Herdr 里的 Agent 可以像操控 Claude Code、Codex 一样读取和操控 DSH。适用于 DSH Desktop 和 `dsh web`。

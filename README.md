@@ -1,5 +1,11 @@
 # dsh-herdr-bridge
 
+[![npm version](https://img.shields.io/npm/v/dsh-herdr-bridge)](https://www.npmjs.com/package/dsh-herdr-bridge)
+[![npm downloads](https://img.shields.io/npm/dm/dsh-herdr-bridge)](https://www.npmjs.com/package/dsh-herdr-bridge)
+[![GitHub release](https://img.shields.io/github/v/release/Hariketsu/dsh-herdr-bridge)](https://github.com/Hariketsu/dsh-herdr-bridge/releases)
+[![node](https://img.shields.io/node/v/dsh-herdr-bridge)](https://nodejs.org)
+[![license](https://img.shields.io/github/license/Hariketsu/dsh-herdr-bridge)](LICENSE)
+
 English | [简体中文](README.zh-CN.md)
 
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) plugin that brings DSH sessions into [Herdr Core](https://github.com/herdrdev/herdr-core) (`hc`). Each session becomes an hc terminal, so agents in Herdr can read and drive DSH the way they drive Claude Code or Codex. Works with DSH Desktop and `dsh web`.
