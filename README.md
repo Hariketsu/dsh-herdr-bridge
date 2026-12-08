@@ -19,7 +19,7 @@ A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) plug
 | [herdr-core](https://github.com/herdrdev/herdr-core) (`hc`) | 0.1.21, on your login shell's PATH |
 | [Herdr App](https://github.com/herdrdev/herdr-app) | 0.1.15 (optional) |
 
-Tested on macOS. Windows and Linux are implemented but untested. DSH's plugin interfaces are still changing, so a DSH upgrade may need a plugin update.
+Tested on macOS; basic flows have been verified on Windows. Linux is implemented but untested. DSH's plugin interfaces are still changing, so a DSH upgrade may need a plugin update.
 
 ## Install
 
@@ -93,6 +93,7 @@ The log is `~/.dsh/herdr-bridge/bridge.log`.
 | Sessions don't appear in `hc ls` | Check the log. Make sure DSH can find `hc` (set `hc` in the config if needed) and that Desktop and `dsh web` aren't both running |
 | Sessions are in `hc ls` but not in Herdr App | Check that the placement setting isn't "not at all" |
 | `hc templates` doesn't list `dsh` | The plugin didn't load; check the log. If you wrote your own `dsh` template, it's kept |
+| `hc run dsh` fails with `cannot start "sh"` on Windows | `hc` runs templates through `sh`; add a directory containing `sh` (such as Git for Windows' `usr\bin`) to `hc`'s `PATH` |
 | A terminal reports a protocol version mismatch | It's from before a plugin upgrade. Close it and attach again |
 | The plugin stops working after a DSH upgrade | Open an issue with the log |
 

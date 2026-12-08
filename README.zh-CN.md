@@ -19,7 +19,7 @@
 | [herdr-core](https://github.com/herdrdev/herdr-core)（`hc`） | 0.1.21，需要在登录 shell 的 PATH 上 |
 | [Herdr App](https://github.com/herdrdev/herdr-app) | 0.1.15（可选） |
 
-在 macOS 上测试过。Windows 和 Linux 已实现，但没有测试。DSH 的插件接口仍在变化，升级 DSH 后可能需要更新插件。
+在 macOS 上测试过；Windows 上已验证基本流程。Linux 已实现，但没有测试。DSH 的插件接口仍在变化，升级 DSH 后可能需要更新插件。
 
 ## 安装
 
@@ -93,6 +93,7 @@ hc send --force fix 1,3    # 回答提问：选项编号，或直接写文字
 | `hc ls` 里没有会话 | 看日志。确认 DSH 能找到 `hc`（必要时在配置里设置 `hc`），以及 Desktop 和 `dsh web` 没有同时运行 |
 | `hc ls` 里有，Herdr App 里没有 | 检查显示位置是不是设成了“不显示” |
 | `hc templates` 里没有 `dsh` | 插件没有加载，看日志。你自己写的 `dsh` template 会保留 |
+| Windows 上 `hc run dsh` 报 `cannot start "sh"` | `hc` 运行模板需要 `sh`；把含 `sh` 的目录（如 Git for Windows 的 `usr\bin`）加到 `hc` 的 `PATH` 里 |
 | 终端提示协议版本不符 | 它是插件升级前开的。关掉它，重新 attach |
 | 升级 DSH 后插件不工作 | 带上日志提 issue |
 

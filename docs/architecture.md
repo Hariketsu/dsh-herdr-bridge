@@ -38,7 +38,7 @@ hc 终端（每个映射出去的会话一个）               DSH Desktop Host 
   - 所以重活集中在插件里，代理只负责按键、尺寸和重连。将来可以把代理换成编译型小程序，协议不用改。
   - 每个代理实际物理占用约 13–14 MB（`footprint` 实测；RSS 约 50 MB，其中大部分是共享的 Electron 代码）。
 - **启动器**：
-  - 插件加载时生成 `bin/dsh-hc`（Windows 上是 `.cmd`），用 `ELECTRON_RUN_AS_NODE=1` 运行 Desktop 自带的 Node，不依赖用户另外装 Node。
+  - 插件加载时生成 `bin/dsh-hc`（Windows 上是 `.cmd`），不依赖用户另外装 Node：macOS / Linux 用 `ELECTRON_RUN_AS_NODE=1` 运行当前宿主可执行文件；Windows 上 Desktop 的 Electron 是 GUI 子系统二进制，在控制台下拿不到可用 stdin，所以优先使用 Desktop 自带的控制台 `node.exe`（`resources/runtime/primary-runtime/dependencies/node/bin/node.exe`），找不到再找 `PATH` 上的 `node`，两者都没有才回退到 Electron + `ELECTRON_RUN_AS_NODE=1` 并记日志（`dsh web` 非 Electron，直接用自身的 `process.execPath`）。
   - 插件每次加载都按当前机器的路径写 hc template（`install.js`），用户不用做任何安装步骤；template 的描述里带着启动器的完整路径，Herdr Agent 用 `hc templates` 就知道怎么列出和接管会话，所以 `dsh-hc` 不需要在 PATH 上。用户自己写的 `dsh` template（不含 `dsh-herdr-bridge` 字样）不会被覆盖。`dsh-hc install-template` 手动执行同一段代码。
   - 同样在加载时往 Herdr App 的用户程序表 `programs.json` 里加一个 `dsh` 条目（名字 DSH、单色图标随包发布），因为 Herdr App 只认内置的程序和这张表。已有的 `dsh` 条目不覆盖。
 - **重连**：

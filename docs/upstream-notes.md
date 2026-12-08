@@ -16,7 +16,7 @@
 - 以链接方式安装时，`@deepseek-ai/*` 不一定能解析，所以本插件只用 Node 内置模块。
 - **这个 cordis 版本没有可选依赖**：顶层 `inject` 里声明的都是必需服务（对象写法的值是 intercept 配置，不是 required 标志），缺任何一个，插件就一直 pending（`dsh: warning: 1 entry did not activate`）。宿主服务一律在 `ctx.inject(['x'], c => …)` 子作用域里获取，清理用 `c.effect(() => () => cleanup, '说明')`。
 - web/Desktop 组合里有：`sessionController`、`workspaceRegistry`、`commands`、`shellEnv`、`skills`、`agents`、`approval`。headless 组合里没有 `sessionController` 和 `workspaceRegistry`。
-- Desktop 上 `process.execPath` 是 Electron（自带 Node 24），要用 `ELECTRON_RUN_AS_NODE=1` 运行；路径里有空格，需要加引号。
+- Desktop 上 `process.execPath` 是 Electron（自带 Node 24），要用 `ELECTRON_RUN_AS_NODE=1` 运行；路径里有空格，需要加引号。在 Windows 上（0.2.2-rc.3，Win11 实测），这个 Electron 可执行文件是 GUI 子系统 PE（subsystem = 2），从控制台启动时拿不到可用 stdin（`process.stdin.isTTY` 为 `undefined`，`stdin` 的 `data` 事件永不触发）；Desktop 安装目录下另带有一份控制台子系统的 `resources/runtime/primary-runtime/dependencies/node/bin/node.exe`。
 - 修改 profile 的 `cordis.patch.yml` 里本插件的任意配置值，HMR 就会重组 profile，并替换磁盘上已变化的链接包。web UI 和 Desktop 会往这个文件里写自己的设置（例如关掉提示框时写入 `ui-settings-general`），所以用户在 UI 里改设置也会让插件重载。新建 profile 时文件内容是几行 `#` 注释加 `[]`（0.2.2-rc.3 实测），往里加条目要去掉这个 `[]`。
 - 装或卸 Desktop 插件要先完全退出 Desktop；`dsh --profile desktop --dump-config` 会被拒绝。
 - Desktop 的 Web API 需要 Electron 内部的凭据，外部程序无法直接调用。
@@ -75,6 +75,7 @@
 - 终端退出时，`hc events` 会发一个 `status: null` 的事件；标题变化也会产生一个状态值相同的 status 事件。
 - hc 选项必须写在命令之前（`hc run --bg --json --name x cmd …`），否则会被当成命令的参数。
 - 设置了 `XDG_RUNTIME_DIR` 时，hc 会把 socket 平铺放在 runtime 目录下；不设置时放在 `<state>/herdr-core/<session>/<session>.sock`。
+- Windows 上 `hc run <模板>`（0.1.21 实测）硬编码经 `sh` 启动；如果 `hc` 进程的 `PATH` 里没有 `sh`（例如只有 `Git\cmd` 而没有 `Git\usr\bin`），会报错 `cannot start "sh": sh: not found on PATH`。
 
 ## Herdr App
 
